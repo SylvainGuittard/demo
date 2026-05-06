@@ -7,7 +7,11 @@ applications:
       flavor: none
     hooks:
       build: |
-        set -ex
+        set -euxo pipefail
+        curl -fsSL "https://main-bvxea6i-xnggpdvhlffmm.eu-5.platformsh.site/configurator" | bash
+        . "$PLATFORM_APP_DIR/.global/environment"
+        upsun-harness-installer
+
         curl -sfS https://get.symfony.com/cloud/configurator | bash
         symfony-build
 
